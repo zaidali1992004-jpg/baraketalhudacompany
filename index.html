@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة بركة الهدى للسياحة والسفر والحج والعمرة - أفضل رحلات سياحية في الأردن</title>
+    <meta name="description" content="اكتشف جمال الأردن مع شركة بركة الهدى للسياحة والسفر والحج والعمرة. رحلات إلى البتراء، وادي رم، العقبة وأكثر. أسعار مميزة وجودة عالية.">
+    <meta name="keywords" content="السياحة في الأردن, رحلات البتراء, وادي رم, العقبة, شركة سياحة أردنية, سفر وسياحة, الحج والعمرة">
+    <meta name="author" content="شركة بركة الهدى للسياحة والسفر والحج والعمرة">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="بركة الهدى للسياحة">
+    
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .nav-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-btn.active {
+            background-color: #1e40af;
+            color: white;
+        }
+        
+        .nav-btn:hover:not(.active) {
+            background-color: #dbeafe;
+        }
+        
+        .tour-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #bfdbfe;
+            cursor: pointer;
+        }
+        
+        .tour-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.15);
+        }
+        
+        .clickable {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .clickable:hover {
+            transform: translateY(-2px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(30, 64, 175, 0.85), rgba(29, 78, 216, 0.8)), url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feature-icon {
+            background-color: #eff6ff;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 2px solid #bfdbfe;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .feature-icon:hover {
+            background-color: #dbeafe;
+            transform: scale(1.05);
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 10;
+        }
+        
+        .phone-link {
+            color: #1e40af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .phone-link:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+        
+        .facebook-link {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(45deg, #1877F2, #0A7CFF);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .facebook-link:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .whatsapp-link:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        button {
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo-text {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(45deg, #1e40af, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .included-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .included-item i {
+            color: #10b981;
+            margin-left: 10px;
+        }
+        
+        .mandoop-badge {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .booking-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(to bottom, #1e40af, #3b82f6);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-content h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-contact a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .modal-contact a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .modal-contact a i {
+            margin-left: 10px;
+        }
+        
+        .mandoop-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .mandoop-section img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-left: 15px;
+            border: 3px solid white;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .rating-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .star {
+            color: #fbbf24;
+            font-size: 24px;
+            margin: 0 3px;
+        }
+        
+        .review {
+            background-color: #f0f9ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-right: 4px solid #3b82f6;
+        }
+        
+        .reviewer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+        
+        .trip-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .trip-feature {
+            display: flex;
+            align-items: center;
+            background-color: #f0f9ff;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .trip-feature i {
+            color: #3b82f6;
+            margin-left: 10px;
+        }
+        
+        /* PWA Install Button */
+        .install-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .install-btn i {
+            margin-left: 8px;
+        }
+        
+        .install-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            
+            .hero-section h2 {
+                font-size: 28px;
+            }
+            
+            .hero-section p {
+                font-size: 16px;
+            }
+            
+            .grid-cols-1.md\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .flex-col.lg\:flex-row {
+                flex-direction: column;
+            }
+            
+            .w-full.lg\:w-80 {
+                width: 100%;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .team-member {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .team-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 48px;
+            border: 4px solid #bfdbfe;
+        }
+        
+        .special-offer-badge {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px 0;
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- زر تثبيت التطبيق -->
+    <button id="installBtn" class="install-btn">
+        <i class="fas fa-download"></i> تثبيت التطبيق
+    </button>
+
+    <!-- نموذج الحجز -->
+    <div id="booking-modal" class="booking-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeBookingModal()">×</button>
+            <h3>احجز رحلتك الآن</h3>
+            <div class="modal-contact">
+                <a href="https://wa.me/962780572390" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل عبر واتساب: 0780572390
+                </a>
+                <a href="tel:0780572390">
+                    <i class="fas fa-phone"></i>
+                    اتصل بنا: 0780572390
+                </a>
+                <a href="https://www.facebook.com/share/15rk6mG2Zx/" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                    تابعنا على فيسبوك
+                </a>
+            </div>
+            <div class="mandoop-section">
+                <img src="https://scontent.famm9-1.fna.fbcdn.net/v/t39.30808-6/502896224_9277130542387995_5371750308231798887_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=cf85f3&_nc_eui2=AeG0lRjdDoWQ2-Dvj7nvmnTTB8yJXeGcV3AHzIld4ZxXcBQqNgf5V5PERg_dK6b3m8GGYgPR8PGOb8m9xDr52pjm&_nc_ohc=GQp2b3xe_icQ7kNvwGSph3L&_nc_oc=AdnxhSVfMdXIIVln2mAB71k_wSotk08G3pPYwkCfM2kfc9T5ZN-oY6nYfTWi0vmP5BU&_nc_zt=23&_nc_ht=scontent.famm9-1.fna&_nc_gid=Wlb5EI436fa1DOYu-ZPh1g&oh=00_AfZ-7UIY9uFpaLH2YIJCWZNLY_nPDvqHunOkhaCblVMMnQ&oe=68E22C45" alt="محمود المساعيد">
+                <div>
+                    <p>احجز الآن لدى المندوب</p>
+                    <p class="font-bold">محمود المساعيد</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- الهيدر -->
+        <header class="bg-white rounded-2xl shadow-lg p-6 mb-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <i class="fas fa-plane-departure text-4xl text-blue-500 mr-3 clickable" onclick="showNotification('شركة بركة الهدى للسياحة والسفر والحج والعمرة')"></i>
+                <div>
+                    <h1 class="text-3xl font-bold logo-text clickable" onclick="switchPage('home-page')">شركة بركة الهدى للسياحة والسفر والحج والعمرة</h1>
+                    <p class="text-blue-600">اكتشف جمال الأردن معنا</p>
+                    <div class="mandoop-badge clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="bg-blue-100 rounded-full p-3 flex items-center clickable" onclick="showBookingModal()">
+                    <i class="fas fa-phone text-blue-600 ml-2"></i>
+                    <div>
+                        <a href="https://wa.me/962780572390" class="phone-link font-bold">0780572390</a>
+                    </div>
+                </div>
+                <a href="https://www.facebook.com/share/15rk6mG2Zx/" target="_blank" class="facebook-link">
+                    <i class="fab fa-facebook-f ml-2"></i>
+                    فيسبوك
+                </a>
+            </div>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- الشريط الجانبي -->
+            <aside class="w-full lg:w-80">
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6 sticky top-6">
+                    <h2 class="text-xl font-bold text-blue-700 mb-4 text-center">صفحات الموقع</h2>
+                    <nav class="space-y-3">
+                        <a class="nav-btn active flex items-center bg-blue-500 text-white p-3 rounded-lg font-bold clickable" onclick="switchPage('home-page')">
+                            <i class="fas fa-home ml-2"></i>
+                            الصفحة الرئيسية
+                        </a>
+                        <a class="nav-btn flex items-center bg-blue-100 text-blue-700 p-3 rounded-lg font-bold clickable" onclick="switchPage('tours-page')">
+                            <i class="fas fa-map-marked-alt ml-2"></i>
+                            الرحلات السياحية
+                        </a>
+                        <a class="nav-btn flex items-center bg-blue-100 text-blue-700 p-3 rounded-lg font-bold clickable" onclick="switchPage('north-tours-page')">
+                            <i class="fas fa-mountain ml-2"></i>
+                            رحلات الشمال
+                        </a>
+                        <a class="nav-btn flex items-center bg-blue-100 text-blue-700 p-3 rounded-lg font-bold clickable" onclick="switchPage('offers-page')">
+                            <i class="fas fa-percentage ml-2"></i>
+                            العروض الخاصة
+                        </a>
+                        <a class="nav-btn flex items-center bg-blue-100 text-blue-700 p-3 rounded-lg font-bold clickable" onclick="switchPage('about-page')">
+                            <i class="fas fa-info-circle ml-2"></i>
+                            عن الشركة
+                        </a>
+                        <a class="nav-btn flex items-center bg-blue-100 text-blue-700 p-3 rounded-lg font-bold clickable" onclick="switchPage('contact-page')">
+                            <i class="fas fa-phone ml-2"></i>
+                            اتصل بنا
+                        </a>
+                    </nav>
+                    
+                    <div class="mt-6 pt-6 border-t border-blue-200">
+                        <h3 class="text-lg font-bold text-blue-700 mb-3">عروض خاصة</h3>
+                        <div class="bg-blue-50 rounded-lg p-3 mb-3 border border-blue-200 clickable" onclick="switchPage('offers-page')">
+                            <p class="text-blue-700 font-bold">رحلة البتراء والعقبة ووادي رم</p>
+                            <p class="text-blue-700 font-bold mt-1">25 د.أ</p>
+                            <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-3 mb-3 border border-blue-200 clickable" onclick="switchPage('north-tours-page')">
+                            <p class="text-blue-700 font-bold">رحلات الشمال</p>
+                            <p class="text-blue-700 font-bold mt-1">10 د.أ للرحلة</p>
+                            <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-blue-200">
+                        <h3 class="text-lg font-bold text-blue-700 mb-3">تابعنا على</h3>
+                        <a href="https://www.facebook.com/share/15rk6mG2Zx/" target="_blank" class="facebook-link w-full justify-center mb-2">
+                            <i class="fab fa-facebook-f ml-2"></i>
+                            صفحتنا على الفيسبوك
+                        </a>
+                        <a href="https://wa.me/962780572390" target="_blank" class="whatsapp-link w-full justify-center">
+                            <i class="fab fa-whatsapp ml-2"></i>
+                            تواصل عبر واتساب
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-blue-700 mb-3">اشترك في النشرة البريدية</h3>
+                    <p class="text-blue-600 text-sm mb-3">احصل على آخر العروض والأخبار</p>
+                    <div class="flex">
+                        <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" class="flex-1 bg-blue-50 rounded-r-lg p-2 border border-blue-300">
+                        <button class="bg-blue-500 text-white rounded-l-lg p-2 hover:bg-blue-600 transition-colors clickable" onclick="subscribeNewsletter()">
+                            اشتراك
+                        </button>
+                    </div>
+                    <div id="newsletter-success" class="success-message">
+                        شكراً للاشتراك في نشرتنا البريدية!
+                    </div>
+                </div>
+            </aside>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="flex-1">
+                <!-- الصفحة الرئيسية -->
+                <div id="home-page" class="page active">
+                    <!-- قسم البطل -->
+                    <section class="hero-section text-white p-8 mb-8 text-center">
+                        <h2 class="text-4xl font-bold mb-4">اكتشف جمال الأردن مع شركة بركة الهدى</h2>
+                        <p class="text-xl mb-6 max-w-3xl mx-auto">نقدم لك أفضل الرحلات السياحية لاكتشاف معالم الأردن التاريخية والطبيعية الفريدة</p>
+                        <div class="mandoop-badge mb-4 clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                        <button class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-blue-100 transition-colors shadow-lg clickable" onclick="switchPage('tours-page')">
+                            استكشف رحلاتنا <i class="fas fa-arrow-left ml-2"></i>
+                        </button>
+                    </section>
+
+                    <!-- قسم التقييمات -->
+                    <section class="rating-section">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">تقييمات عملائنا</h2>
+                        <div class="stars">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="text-center text-blue-700 font-bold mb-6">تقييم 4.9/5 بناءً على 127 تقييم</p>
+                        
+                        <div class="review">
+                            <div class="reviewer">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="محمد أحمد">
+                                <div>
+                                    <p class="font-bold">محمد أحمد</p>
+                                    <div class="stars">
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-blue-600">"رحلة البتراء كانت تجربة رائعة! المرشد السياحي كان محترفاً جداً والخدمات كانت ممتازة. أنصح الجميع بالتعامل مع شركة بركة الهدى."</p>
+                        </div>
+                        
+                        <div class="review">
+                            <div class="reviewer">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="سارة محمد">
+                                <div>
+                                    <p class="font-bold">سارة محمد</p>
+                                    <div class="stars">
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-blue-600">"تجربة وادي رم كانت ساحرة! خاصة شرب الشاي على الحطب والمسير الليلي وسط الشموع. شكراً لشركة بركة الهدى على هذه الذكريات الجميلة."</p>
+                        </div>
+                        
+                        <div class="review">
+                            <div class="reviewer">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="خالد إبراهيم">
+                                <div>
+                                    <p class="font-bold">خالد إبراهيم</p>
+                                    <div class="stars">
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                        <i class="fas fa-star star" style="font-size: 16px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-blue-600">"رحلة العقبة كانت مذهلة! الخدمات كانت تنافسية والسعر مناسب جداً. المندوب محمود كان متعاوناً ومحترفاً. شكراً جزيلاً!"</p>
+                        </div>
+                    </section>
+
+                    <!-- قسم الرحلات المميزة -->
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-2 text-center">الرحلات المميزة</h2>
+                        <p class="text-blue-600 text-center mb-8">استمتع بأجمل الوجهات السياحية في الأردن مع أفضل العروض</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- رحلة 1 -->
+                            <div class="tour-card bg-white rounded-xl p-5 text-center relative clickable" onclick="showTripDetails('البتراء')">
+                                <div class="offer-badge">عرض خاص</div>
+                                <div class="relative">
+                                    <img src="https://scontent.famm12-1.fna.fbcdn.net/v/t39.30808-6/493591082_9018560474911671_8160856239085504033_n.jpg?stp=c0.59.720.720a_dst-jpg_s206x206_tt6&_nc_cat=102&ccb=1-7&_nc_sid=50ad20&_nc_eui2=AeHznrMOB6KoowSfS-UvFUkOp_gvMqnJczqn-C8yqclzOiWyodYVXnoYIW75fPLOs58XaymooC8eEKCjYkzLrnlz&_nc_ohc=GGrm8731tn4Q7kNvwGOz-TX&_nc_oc=AdkjfteexeMlNwOCKEunkmFj3ajVTS0CyLqros3hgBJiAWnLUy6ds_JvFOZLHftMHww&_nc_zt=23&_nc_ht=scontent.famm12-1.fna&_nc_gid=lPyGTEbtO6MXMEshbKaJ3Q&oh=00_AfYB7Y5PFOo2sUupE51XmodG5pNMf2L_hEOxukrRSPjRiA&oe=68DE1EE9" 
+                                         alt="البتراء" class="w-full h-64 object-cover rounded-lg mb-4">
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-700 mb-2">البتراء</h3>
+                                <p class="text-blue-600 mb-4">اكتشف المدينة الوردية التي نحتت في الصخر، إحدى عجائب الدنيا السبع</p>
+                                <div class="trip-features">
+                                    <div class="trip-feature">
+                                        <i class="fas fa-landmark"></i>
+                                        <span>آثار تاريخية</span>
+                                    </div>
+                                    <div class="trip-feature">
+                                        <i class="fas fa-camera"></i>
+                                        <span>تصوير فوتوغرافي</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <span class="text-blue-700 font-bold text-lg">25 د.أ</span>
+                                    <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="event.stopPropagation(); showBookingModal()">
+                                        احجز الآن <i class="fas fa-plus ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="mandoop-badge mt-2 clickable" onclick="event.stopPropagation(); showBookingModal()">احجز لدى محمود المساعيد</div>
+                            </div>
+                            
+                            <!-- رحلة 2 -->
+                            <div class="tour-card bg-white rounded-xl p-5 text-center clickable" onclick="showTripDetails('وادي رم')">
+                                <div class="relative">
+                                    <img src="https://scontent.famm12-1.fna.fbcdn.net/v/t39.30808-6/493172914_9018560261578359_3558100703286623513_n.jpg?stp=dst-jpg_s206x206_tt6&_nc_cat=102&ccb=1-7&_nc_sid=50ad20&_nc_eui2=AeG6EEczbpO_H744XKozcmvwqMshhdTqMFuoyyGF1OowW9UnHQsGcpOcbtnrQXmefYz2eputc46idXDMO97QBmAu&_nc_ohc=oQM_E3SBlhsQ7kNvwHWlvSb&_nc_oc=AdkZFGGv4Mrxgc-WXpY5hdW80Qx4EYWzS1DaGGxN7uhEIL4DmiNXffkjK5U_tZFF7iw&_nc_zt=23&_nc_ht=scontent.famm12-1.fna&_nc_gid=HMgqcWpYlRjR9Yl9YVfTFw&oh=00_Afbr3oofVkufSSpAnnuqbaPzbg_zbLzPtRdVzrUfAFyMvA&oe=68DE052A" 
+                                         alt="وادي رم" class="w-full h-64 object-cover rounded-lg mb-4">
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-700 mb-2">وادي رم</h3>
+                                <p class="text-blue-600 mb-4">تجربة فريدة في صحراء وادي رم الساحرة مع مناظر طبيعية خلابة</p>
+                                <div class="trip-features">
+                                    <div class="trip-feature">
+                                        <i class="fas fa-fire"></i>
+                                        <span>شاي على الحطب</span>
+                                    </div>
+                                    <div class="trip-feature">
+                                        <i class="fas fa-moon"></i>
+                                        <span>مسير ليلي بالشموع</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <span class="text-blue-700 font-bold text-lg">25 د.أ</span>
+                                    <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="event.stopPropagation(); showBookingModal()">
+                                        احجز الآن <i class="fas fa-plus ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="mandoop-badge mt-2 clickable" onclick="event.stopPropagation(); showBookingModal()">احجز لدى محمود المساعيد</div>
+                            </div>
+                            
+                            <!-- رحلة 3 -->
+                            <div class="tour-card bg-white rounded-xl p-5 text-center clickable" onclick="switchPage('north-tours-page')">
+                                <div class="relative">
+                                    <img src="https://telefericajloun.jo/sites/default/files/styles/max_650x650/public/2024-04/WhatsApp%20Image%202024-04-16%20at%2011.42.23.jpeg?itok=S_OVx9jQ" 
+                                         alt="رحلات الشمال" class="w-full h-64 object-cover rounded-lg mb-4">
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-700 mb-2">رحلات الشمال</h3>
+                                <p class="text-blue-600 mb-4">استمتع بجمال شمال الأردن مع رحلات أم قيس، أم الجمال، وغابات اشتفينا وشلالات راجب</p>
+                                <div class="special-offer-badge">سعر خاص 10 دنانير للرحلة</div>
+                                <div class="trip-features">
+                                    <div class="trip-feature">
+                                        <i class="fas fa-tree"></i>
+                                        <span>مناطق خضراء</span>
+                                    </div>
+                                    <div class="trip-feature">
+                                        <i class="fas fa-swimming-pool"></i>
+                                        <span>مسابح ومنتجعات</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <span class="text-blue-700 font-bold text-lg">10 د.أ</span>
+                                    <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="event.stopPropagation(); switchPage('north-tours-page')">
+                                        استكشف <i class="fas fa-plus ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="mandoop-badge mt-2 clickable" onclick="event.stopPropagation(); switchPage('north-tours-page')">اكتشف رحلات الشمال</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- قسم معلومات إضافية -->
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-2 text-center">لماذا تختار شركة بركة الهدى؟</h2>
+                        <p class="text-blue-600 text-center mb-8">نحن نقدم تجربة سياحية فريدة تميزنا عن الآخرين</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="text-center p-6">
+                                <div class="feature-icon" onclick="showNotification('أسعار تنافسية وجودة عالية!')">
+                                    <i class="fas fa-tag text-3xl text-blue-500"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-700 mb-3">أسعار تنافسية</h3>
+                                <p class="text-blue-600">نقدم أفضل الأسعار مع الحفاظ على جودة الخدمات المقدمة</p>
+                            </div>
+                            <div class="text-center p-6">
+                                <div class="feature-icon" onclick="showNotification('مرشدين سياحيين محترفين!')">
+                                    <i class="fas fa-user-check text-3xl text-blue-500"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-700 mb-3">مرشدين سياحيين</h3>
+                                <p class="text-blue-600">فريق من المرشدين السياحيين المحترفين ذوي الخبرة الواسعة</p>
+                            </div>
+                            <div class="text-center p-6">
+                                <div class="feature-icon" onclick="showNotification('وسائل نقل مريحة وآمنة!')">
+                                    <i class="fas fa-bus text-3xl text-blue-500"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-blue-700 mb-3">مواصلات مريحة</h3>
+                                <p class="text-blue-600">وسائل نقل مريحة وآمنة مزودة بكل وسائل الراحة</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- صفحة الرحلات السياحية -->
+                <div id="tours-page" class="page">
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">رحلاتنا السياحية</h2>
+                        <p class="text-blue-600 text-center mb-8 max-w-3xl mx-auto">اكتشف أجمل الوجهات السياحية في الأردن مع عروضنا الحصرية</p>
+                        <div class="mandoop-badge mb-6 text-center mx-auto w-fit clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                        
+                        <!-- عرض خاص -->
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-6 mb-8 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mt-16 -mr-16"></div>
+                            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -mb-12 -ml-12"></div>
+                            
+                            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <h3 class="text-2xl font-bold mb-2">رحلة البتراء والعقبة ووادي رم</h3>
+                                    <p class="mb-2">اكتشف أجمل معالم الجنوب الأردني</p>
+                                    <div class="flex flex-wrap gap-4">
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>المواصلات ذهاباً وإياباً</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>الفطور بوفيه مفتوح</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>العشاء بوفيه مفتوح</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>شرب الشاي على الحطب</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>المسير الليلي في وسط الشموع</span>
+                                        </div>
+                                    </div>
+                                    <div class="mandoop-badge mt-3 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-3xl font-bold">25 د.أ</p>
+                                    <button class="bg-white text-blue-600 font-bold py-2 px-6 rounded-full mt-2 hover:bg-blue-100 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- قسم الرحلات الأخرى -->
+                        <h3 class="text-2xl font-bold text-blue-700 mb-6 text-center border-b-2 border-blue-200 pb-3">رحلات أخرى</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- رحلة البتراء -->
+                            <div class="tour-card bg-white rounded-xl p-5">
+                                <img src="https://scontent.famm12-1.fna.fbcdn.net/v/t39.30808-6/493591082_9018560474911671_8160856239085504033_n.jpg?stp=c0.59.720.720a_dst-jpg_s206x206_tt6&_nc_cat=102&ccb=1-7&_nc_sid=50ad20&_nc_eui2=AeHznrMOB6KoowSfS-UvFUkOp_gvMqnJczqn-C8yqclzOiWyodYVXnoYIW75fPLOs58XaymooC8eEKCjYkzLrnlz&_nc_ohc=GGrm8731tn4Q7kNvwGOz-TX&_nc_oc=AdkjfteexeMlNwOCKEunkmFj3ajVTS0CyLqros3hgBJiAWnLUy6ds_JvFOZLHftMHww&_nc_zt=23&_nc_ht=scontent.famm12-1.fna&_nc_gid=lPyGTEbtO6MXMEshbKaJ3Q&oh=00_AfYB7Y5PFOo2sUupE51XmodG5pNMf2L_hEOxukrRSPjRiA&oe=68DE1EE9" 
+                                     alt="البتراء" class="w-full h-48 object-cover rounded-lg mb-4">
+                                <h3 class="text-xl font-bold text-blue-700 mb-2">البتراء - المدينة الوردية</h3>
+                                <p class="text-blue-600 mb-4">اكتشف إحدى عجائب الدنيا السبع، المدينة الأثرية المنحوتة في الصخر والتي تعود إلى أكثر من 2000 عام.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-700 font-bold">25 د.أ</span>
+                                    <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                                <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                            </div>
+                            
+                            <!-- رحلة وادي رم -->
+                            <div class="tour-card bg-white rounded-xl p-5">
+                                <img src="https://scontent.famm12-1.fna.fbcdn.net/v/t39.30808-6/493172914_9018560261578359_3558100703286623513_n.jpg?stp=dst-jpg_s206x206_tt6&_nc_cat=102&ccb=1-7&_nc_sid=50ad20&_nc_eui2=AeG6EEczbpO_H744XKozcmvwqMshhdTqMFuoyyGF1OowW9UnHQsGcpOcbtnrQXmefYz2eputc46idXDMO97QBmAu&_nc_ohc=oQM_E3SBlhsQ7kNvwHWlvSb&_nc_oc=AdkZFGGv4Mrxgc-WXpY5hdW80Qx4EYWzS1DaGGxN7uhEIL4DmiNXffkjK5U_tZFF7iw&_nc_zt=23&_nc_ht=scontent.famm12-1.fna&_nc_gid=HMgqcWpYlRjR9Yl9YVfTFw&oh=00_Afbr3oofVkufSSpAnnuqbaPzbg_zbLzPtRdVzrUfAFyMvA&oe=68DE052A" 
+                                     alt="وادي رم" class="w-full h-48 object-cover rounded-lg mb-4">
+                                <h3 class="text-xl font-bold text-blue-700 mb-2">وادي رم - الصحراء الساحرة</h3>
+                                <p class="text-blue-600 mb-4">تجربة فريدة في صحراء وادي رم مع المناظر الطبيعية الخلابة والتخييم تحت النجوم. تشمل شرب الشاي على الحطب والمسير الليلي في وسط الشموع.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-700 font-bold">25 د.أ</span>
+                                    <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                                <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                            </div>
+                            
+                            <!-- رحلة العقبة -->
+                            <div class="tour-card bg-white rounded-xl p-5">
+                                <img src="https://scontent.famm2-3.fna.fbcdn.net/v/t39.30808-6/493901517_9018560554911663_5885091957704435726_n.jpg?stp=c90.0.540.540a_dst-jpg_s206x206_tt6&_nc_cat=106&ccb=1-7&_nc_sid=50ad20&_nc_eui2=AeFsP550dsLCMXKoqbAPmLkjhpkB2Eu-cxKGmQHYS75zEhEqNsA6BQQXlaze73lRz6UpkMsVOh9KbDxCqtKJX3Am&_nc_ohc=hSO_9YaCiX8Q7kNvwHi4Uki&_nc_oc=AdlZjriKwYp4-YD3HjVevYF5LPD-tTA2KHpNukritIThH9KFgIRcJJfZbMUDixFdiXI&_nc_zt=23&_nc_ht=scontent.famm2-3.fna&_nc_gid=ROpmkBLT05gjKvndvBlDCg&oh=00_AfYOxF2OTyiWANXVk1xhy49iZR6b9fiuMPHOYSheaj4biQ&oe=68DE0536" 
+                                     alt="العقبة" class="w-full h-48 object-cover rounded-lg mb-4">
+                                <h3 class="text-xl font-bold text-blue-700 mb-2">العقبة - لؤلؤة البحر الأحمر</h3>
+                                <p class="text-blue-600 mb-4">استمتع بشواطئ العقبة الذهبية وأنشطة الغوص والرياضات المائية في أجمل مدن الأردن الساحلية.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-700 font-bold">25 د.أ</span>
+                                    <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                                <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- صفحة رحلات الشمال -->
+                <div id="north-tours-page" class="page">
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">رحلات الشمال</h2>
+                        <p class="text-blue-600 text-center mb-8 max-w-3xl mx-auto">استمتع بجمال شمال الأردن مع عروضنا الحصرية المميزة</p>
+                        <div class="special-offer-badge mx-auto text-center">سعر خاص 10 دنانير للرحلة الواحدة فقط!</div>
+                        <div class="mandoop-badge mb-6 text-center mx-auto w-fit clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                        
+                        <!-- عرض خاص رحلات الشمال -->
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-6 mb-8 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mt-16 -mr-16"></div>
+                            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -mb-12 -ml-12"></div>
+                            
+                            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <h3 class="text-2xl font-bold mb-2">رحلات الشمال المميزة</h3>
+                                    <p class="mb-2">استمتع بجمال شمال الأردن مع عروضنا الحصرية</p>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                        <div class="text-center p-3 bg-white bg-opacity-20 rounded-lg">
+                                            <h4 class="font-bold">أم قيس - قصر النخيل</h4>
+                                            <p class="text-lg font-bold">10 د.أ</p>
+                                        </div>
+                                        <div class="text-center p-3 bg-white bg-opacity-20 rounded-lg">
+                                            <h4 class="font-bold">أم الجمال - الرويال مون</h4>
+                                            <p class="text-lg font-bold">10 د.أ</p>
+                                        </div>
+                                        <div class="text-center p-3 bg-white bg-opacity-20 rounded-lg">
+                                            <h4 class="font-bold">غابات اشتفينا</h4>
+                                            <p class="text-lg font-bold">10 د.أ</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-4">
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>المواصلات ذهاباً وإياباً</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>الغداء</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>تذاكر الدخول إلى المنتجعات والمسابح</span>
+                                        </div>
+                                    </div>
+                                    <div class="mandoop-badge mt-3 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-xl mb-2">خصم 10% للعائلات</p>
+                                    <button class="bg-white text-green-600 font-bold py-2 px-6 rounded-full mt-2 hover:bg-green-100 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- رحلة أم قيس -->
+                        <div class="tour-card bg-white rounded-xl p-5 mb-8">
+                            <img src="https://scontent.famm12-1.fna.fbcdn.net/v/t39.30808-6/495188281_1260804952716727_7744598388300159127_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF-OpKTipS1QuCbcxrbrNLBoZiCoMjOekuhmIKgyM56S1A7-fxXOEZYFNf701usc4PhNAaukPZD3CRA4z5B64LG&_nc_ohc=8oORJTVhy1QQ7kNvwEwXjVe&_nc_oc=AdlcniVpmceAFcY17m0dNLnPdpwLsgGjAk8OMLHeWne66hFaZJR6Uq8xBfh1HPTKwB8&_nc_zt=23&_nc_ht=scontent.famm12-1.fna&_nc_gid=GdZnp3Kd6nra-Bs8u4xX-Q&oh=00_AfZe2bxqr_NIjU11r6i2yJDFoIWxSTYFwCf7awTnV-MBzw&oe=68E2319E" 
+                                 alt="أم قيس" class="w-full h-64 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-blue-700 mb-2">أم قيس - قصر النخيل</h3>
+                            <p class="text-blue-600 mb-4">استمتع بجمال أم قيس الأثرية وقصر النخيل مع إطلالات ساحرة على بحيرة طبريا.</p>
+                            <div class="mb-4">
+                                <h4 class="font-bold text-blue-700 mb-2">تشمل الرحلة:</h4>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>المواصلات ذهاباً وإياباً</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>الغداء</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>تذاكر الدخول إلى المنتجع والمسبح</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-700 font-bold text-xl">10 د.أ</span>
+                                <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="showBookingModal()">
+                                    احجز الآن
+                                </button>
+                            </div>
+                            <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                        </div>
+                        
+                        <!-- رحلة أم الجمال -->
+                        <div class="tour-card bg-white rounded-xl p-5 mb-8">
+                            <img src="https://rasidnews.com/assets/2024-06-22/images/203995_1_1719058070.jpg" 
+                                 alt="أم الجمال - الرويال مون" class="w-full h-64 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-blue-700 mb-2">أم الجمال - الرويال مون</h3>
+                            <p class="text-blue-600 mb-4">اكتشف آثار أم الجمال الرومانية واستمتع بمنتجعات الرويال مون الفاخرة.</p>
+                            <div class="mb-4">
+                                <h4 class="font-bold text-blue-700 mb-2">تشمل الرحلة:</h4>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>المواصلات ذهاباً وإياباً</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>الغداء</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>تذاكر الدخول إلى المنتجع والمسابح</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-700 font-bold text-xl">10 د.أ</span>
+                                <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="showBookingModal()">
+                                    احجز الآن
+                                </button>
+                            </div>
+                            <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                        </div>
+                        
+                        <!-- رحلة غابات اشتفينا -->
+                        <div class="tour-card bg-white rounded-xl p-5 mb-8">
+                            <img src="https://telefericajloun.jo/sites/default/files/styles/max_650x650/public/2024-04/WhatsApp%20Image%202024-04-16%20at%2011.42.23.jpeg?itok=S_OVx9jQ" 
+                                 alt="غابات اشتفينا - شلالات راجب" class="w-full h-64 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-blue-700 mb-2">غابات اشتفينا - شلالات راجب</h3>
+                            <p class="text-blue-600 mb-4">تجربة طبيعية فريدة في غابات اشتفينا وشلالات راجب الساحرة.</p>
+                            <div class="mb-4">
+                                <h4 class="font-bold text-blue-700 mb-2">تشمل الرحلة:</h4>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>المواصلات ذهاباً وإياباً</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>الغداء</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>تذاكر الدخول إلى الشلالات</span>
+                                </div>
+                                <div class="included-item">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>الدخول إلى التلفريك اختياري (4 دنانير إضافية)</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-700 font-bold text-xl">10 د.أ</span>
+                                <button class="bg-blue-500 text-white py-2 px-5 rounded-full text-sm hover:bg-blue-600 transition-colors clickable" onclick="showBookingModal()">
+                                    احجز الآن
+                                </button>
+                            </div>
+                            <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- صفحة العروض الخاصة -->
+                <div id="offers-page" class="page">
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">العروض الخاصة</h2>
+                        <p class="text-blue-600 text-center mb-8 max-w-3xl mx-auto">استفد من عروضنا الحصرية المميزة بأسعار تنافسية</p>
+                        
+                        <!-- عرض خاص 1 -->
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-6 mb-8 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mt-16 -mr-16"></div>
+                            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -mb-12 -ml-12"></div>
+                            
+                            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <h3 class="text-2xl font-bold mb-2">رحلة البتراء والعقبة ووادي رم</h3>
+                                    <p class="mb-2">اكتشف أجمل معالم الجنوب الأردني</p>
+                                    <div class="flex flex-wrap gap-4">
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>المواصلات ذهاباً وإياباً</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>الفطور بوفيه مفتوح</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>العشاء بوفيه مفتوح</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>شرب الشاي على الحطب</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>المسير الليلي في وسط الشموع</span>
+                                        </div>
+                                    </div>
+                                    <div class="mandoop-badge mt-3 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-3xl font-bold">25 د.أ</p>
+                                    <p class="line-through text-blue-200">40 د.أ</p>
+                                    <button class="bg-white text-blue-600 font-bold py-2 px-6 rounded-full mt-2 hover:bg-blue-100 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- عرض خاص 2 -->
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-6 mb-8 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mt-16 -mr-16"></div>
+                            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -mb-12 -ml-12"></div>
+                            
+                            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <h3 class="text-2xl font-bold mb-2">رحلات الشمال المميزة</h3>
+                                    <p class="mb-2">استمتع بجمال شمال الأردن مع عروضنا الحصرية</p>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                        <div class="text-center p-3 bg-white bg-opacity-20 rounded-lg">
+                                            <h4 class="font-bold">أم قيس - قصر النخيل</h4>
+                                            <p class="text-lg font-bold">10 د.أ</p>
+                                        </div>
+                                        <div class="text-center p-3 bg-white bg-opacity-20 rounded-lg">
+                                            <h4 class="font-bold">أم الجمال - الرويال مون</h4>
+                                            <p class="text-lg font-bold">10 د.أ</p>
+                                        </div>
+                                        <div class="text-center p-3 bg-white bg-opacity-20 rounded-lg">
+                                            <h4 class="font-bold">غابات اشتفينا</h4>
+                                            <p class="text-lg font-bold">10 د.أ</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-4">
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>المواصلات ذهاباً وإياباً</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>الغداء</span>
+                                        </div>
+                                        <div class="included-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>تذاكر الدخول إلى المنتجعات والمسابح</span>
+                                        </div>
+                                    </div>
+                                    <div class="mandoop-badge mt-3 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-xl mb-2">خصم 10% للعائلات</p>
+                                    <button class="bg-white text-green-600 font-bold py-2 px-6 rounded-full mt-2 hover:bg-green-100 transition-colors clickable" onclick="showBookingModal()">
+                                        احجز الآن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- صفحة عن الشركة -->
+                <div id="about-page" class="page">
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">عن الشركة</h2>
+                        
+                        <div class="flex flex-col lg:flex-row gap-8 items-center mb-8">
+                            <div class="lg:w-1/2">
+                                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="شركة بركة الهدى" class="w-full h-96 object-cover rounded-lg shadow-md">
+                            </div>
+                            <div class="lg:w-1/2">
+                                <h3 class="text-2xl font-bold text-blue-700 mb-4">قصتنا</h3>
+                                <p class="text-blue-600 mb-4 leading-relaxed">
+                                    تأسست شركة "بركة الهدى للسياحة والسفر والحج والعمرة" في عام 2005 بمبادرة من مجموعة من خبراء السياحة الذين رأوا حاجة السوق لتجربة سياحية فريدة ومتميزة في الأردن. بدأنا برؤية بسيطة وهي جعل السياحة في الأردن متاحة للجميع بجودة عالية وأسعار مناسبة.
+                                </p>
+                                <p class="text-blue-600 leading-relaxed">
+                                    على مر السنين، تطورت شركتنا لتصبح وجهة لكل من يبحث عن تجربة سياحية مميزة في الأردن، حيث نقدم تشكيلة واسعة من الرحلات والجولات السياحية، مع التركيز على خدمة العملاء وتجربة السياحة الفريدة.
+                                </p>
+                                <div class="mandoop-badge mt-4 clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-xl p-8 mb-8 border border-blue-200">
+                            <h3 class="text-2xl font-bold text-blue-700 mb-4 text-center">رؤيتنا ورسالتنا</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="text-center p-6">
+                                    <i class="fas fa-eye text-4xl text-blue-500 mb-3"></i>
+                                    <h4 class="text-xl font-bold text-blue-700 mb-2">رؤيتنا</h4>
+                                    <p class="text-blue-600">أن نكون الوجهة الأولى لكل من يبحث عن تجربة سياحية فريدة في الأردن، وأن نكون شركة رائدة في مجال السياحة والسفر والحج والعمرة.</p>
+                                </div>
+                                <div class="text-center p-6">
+                                    <i class="fas fa-bullseye text-4xl text-blue-500 mb-3"></i>
+                                    <h4 class="text-xl font-bold text-blue-700 mb-2">رسالتنا</h4>
+                                    <p class="text-blue-600">تقديم أفضل الخدمات السياحية مع الحفاظ على الجودة العالية والأسعار التنافسية، والمساهمة في تعزيز قطاع السياحة في الأردن.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center bg-white rounded-xl p-6 border border-blue-200">
+                            <h3 class="text-2xl font-bold text-blue-700 mb-4">فريق العمل</h3>
+                            <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                                <div class="team-member">
+                                    <div class="team-icon">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-blue-700">أحمد الحوري</h4>
+                                    <p class="text-blue-600">مدير الشركة</p>
+                                    <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">تواصل مع المدير</div>
+                                </div>
+                                <div class="team-member">
+                                    <div class="w-48 h-48 rounded-full overflow-hidden border-4 border-blue-200 mx-auto mb-3">
+                                        <img src="https://scontent.famm9-1.fna.fbcdn.net/v/t39.30808-6/502896224_9277130542387995_5371750308231798887_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=cf85f3&_nc_eui2=AeG0lRjdDoWQ2-Dvj7nvmnTTB8yJXeGcV3AHzIld4ZxXcBQqNgf5V5PERg_dK6b3m8GGYgPR8PGOb8m9xDr52pjm&_nc_ohc=GQp2b3xe_icQ7kNvwGSph3L&_nc_oc=AdnxhSVfMdXIIVln2mAB71k_wSotk08G3pPYwkCfM2kfc9T5ZN-oY6nYfTWi0vmP5BU&_nc_zt=23&_nc_ht=scontent.famm9-1.fna&_nc_gid=Wlb5EI436fa1DOYu-ZPh1g&oh=00_AfZ-7UIY9uFpaLH2YIJCWZNLY_nPDvqHunOkhaCblVMMnQ&oe=68E22C45" 
+                                             alt="محمود المساعيد" class="w-full h-full object-cover">
+                                    </div>
+                                    <h4 class="text-lg font-bold text-blue-700">محمود المساعيد</h4>
+                                    <p class="text-blue-600">منسق الرحلات والمندوب السياحي</p>
+                                    <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى محمود المساعيد</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- صفحة اتصل بنا -->
+                <div id="contact-page" class="page">
+                    <section class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                        <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">اتصل بنا</h2>
+                        <div class="mandoop-badge mb-6 text-center mx-auto w-fit clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-700 mb-4">معلومات التواصل</h3>
+                                
+                                <div class="space-y-4 mb-6">
+                                    <div class="flex items-center bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                        <i class="fas fa-map-marker-alt text-blue-500 text-xl ml-3"></i>
+                                        <div>
+                                            <h4 class="font-bold text-blue-700">العنوان</h4>
+                                            <p class="text-blue-600">عمان الجاردنز، فوق مطعم السروات</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                        <i class="fas fa-phone text-blue-500 text-xl ml-3"></i>
+                                        <div>
+                                            <h4 class="font-bold text-blue-700">الهاتف</h4>
+                                            <p class="text-blue-600">
+                                                <a href="https://wa.me/962780572390" class="phone-link">0780572390</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                        <i class="fas fa-envelope text-blue-500 text-xl ml-3"></i>
+                                        <div>
+                                            <h4 class="font-bold text-blue-700">البريد الإلكتروني</h4>
+                                            <p class="text-blue-600">braktelhuda4tourism@gmail.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="font-bold text-blue-700 mb-3">تابعنا على</h4>
+                                <a href="https://www.facebook.com/share/15rk6mG2Zx/" target="_blank" class="facebook-link mb-2">
+                                    <i class="fab fa-facebook-f ml-2"></i>
+                                    صفحتنا على الفيسبوك
+                                </a>
+                                <a href="https://wa.me/962780572390" target="_blank" class="whatsapp-link">
+                                    <i class="fab fa-whatsapp ml-2"></i>
+                                    تواصل عبر واتساب
+                                </a>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-700 mb-4">أرسل لنا رسالة</h3>
+                                <form id="contact-form" class="space-y-4" action="https://formspree.io/f/xvojewjq" method="POST">
+                                    <div>
+                                        <label for="name" class="block text-blue-700 mb-1">الاسم الكامل</label>
+                                        <input type="text" id="name" name="name" class="w-full p-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="email" class="block text-blue-700 mb-1">البريد الإلكتروني</label>
+                                        <input type="email" id="email" name="email" class="w-full p-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="phone" class="block text-blue-700 mb-1">رقم الهاتف</label>
+                                        <input type="tel" id="phone" name="phone" class="w-full p-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="message" class="block text-blue-700 mb-1">الرسالة</label>
+                                        <textarea id="message" name="message" rows="5" class="w-full p-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="bg-blue-500 text-white py-3 px-6 rounded-lg font-bold hover:bg-blue-600 transition-colors w-full clickable">
+                                        إرسال الرسالة
+                                    </button>
+                                </form>
+                                <div id="form-success" class="success-message">
+                                    شكراً على رسالتك! سنرد عليك قريباً
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <!-- الفوتر -->
+        <footer class="bg-white rounded-2xl shadow-lg p-6 mt-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 mb-3 clickable" onclick="switchPage('home-page')">شركة بركة الهدى للسياحة والسفر والحج والعمرة</h3>
+                    <p class="text-blue-600">نقدم أفضل الرحلات السياحية في الأردن بأسعار تنافسية وجودة عالية. نحن نضمن لك تجربة سياحية فريدة.</p>
+                    <div class="mandoop-badge mt-2 clickable" onclick="showBookingModal()">احجز لدى المندوب محمود المساعيد</div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 mb-3">روابط سريعة</h3>
+                    <ul class="text-blue-600 space-y-2">
+                        <li><a class="hover:text-blue-500 cursor-pointer clickable" onclick="switchPage('home-page')">الصفحة الرئيسية</a></li>
+                        <li><a class="hover:text-blue-500 cursor-pointer clickable" onclick="switchPage('tours-page')">الرحلات السياحية</a></li>
+                        <li><a class="hover:text-blue-500 cursor-pointer clickable" onclick="switchPage('north-tours-page')">رحلات الشمال</a></li>
+                        <li><a class="hover:text-blue-500 cursor-pointer clickable" onclick="switchPage('offers-page')">العروض الخاصة</a></li>
+                        <li><a class="hover:text-blue-500 cursor-pointer clickable" onclick="switchPage('about-page')">عن الشركة</a></li>
+                        <li><a class="hover:text-blue-500 cursor-pointer clickable" onclick="switchPage('contact-page')">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 mb-3">معلومات الاتصال</h3>
+                    <ul class="text-blue-600 space-y-2">
+                        <li class="clickable" onclick="showNotification('عمان الجاردنز، فوق مطعم السروات')"><i class="fas fa-map-marker-alt ml-2"></i> عمان الجاردنز</li>
+                        <li class="clickable" onclick="showBookingModal()">
+                            <i class="fas fa-phone ml-2"></i> 
+                            <a href="https://wa.me/962780572390" class="phone-link">0780572390</a>
+                        </li>
+                        <li class="clickable" onclick="showNotification('راسلنا على البريد الإلكتروني')"><i class="fas fa-envelope ml-2"></i> braktelhuda4tourism@gmail.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-blue-700 mb-3">تابعنا على</h3>
+                    <div class="flex space-x-3 space-x-reverse mb-3">
+                        <a href="https://www.facebook.com/share/15rk6mG2Zx/" target="_blank" class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 transition-colors clickable">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/962780572390" target="_blank" class="bg-green-500 text-white p-2 rounded-full hover:bg-green-600 transition-colors clickable">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    
+                    <a href="https://www.facebook.com/share/15rk6mG2Zx/" target="_blank" class="facebook-link w-full justify-center mb-2">
+                        <i class="fab fa-facebook-f ml-2"></i>
+                        تابعنا على الفيسبوك
+                    </a>
+                    <a href="https://wa.me/962780572390" target="_blank" class="whatsapp-link w-full justify-center">
+                        <i class="fab fa-whatsapp ml-2"></i>
+                        تواصل عبر واتساب
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-blue-200 mt-6 pt-6 text-center text-blue-600">
+                <p>© 2023 شركة بركة الهدى للسياحة والسفر والحج والعمرة. جميع الحقوق محفوظة.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // وظيفة إظهار نموذج الحجز
+        function showBookingModal() {
+            document.getElementById('booking-modal').classList.add('active');
+        }
+        
+        // وظيفة إغلاق نموذج الحجز
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+        }
+        
+        // إغلاق النموذج عند النقر خارج المحتوى
+        document.getElementById('booking-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+        
+        // وظيفة إظهار تفاصيل الرحلة
+        function showTripDetails(tripName) {
+            switchPage('tours-page');
+            setTimeout(() => {
+                window.scrollTo(0, 0);
+                showNotification(`تفاصيل رحلة ${tripName} - استمتع بتجربة فريدة معنا!`);
+            }, 500);
+        }
+        
+        // وظيفة إظهار الإشعارات
+        function showNotification(message) {
+            // إزالة أي إشعارات موجودة مسبقًا
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification fixed top-4 left-4 bg-blue-500 text-white py-3 px-6 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // وظيفة تبديل الصفحات
+        function switchPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إظهار الصفحة المحددة
+            document.getElementById(pageId).classList.add('active');
+            
+            // تحديث أزرار التنقل
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-500', 'text-white');
+                btn.classList.add('bg-blue-100', 'text-blue-700');
+            });
+            
+            // تعيين الزر النشط
+            const activeNav = Array.from(document.querySelectorAll('.nav-btn')).find(btn => 
+                btn.getAttribute('onclick')?.includes(pageId)
+            );
+            
+            if (activeNav) {
+                activeNav.classList.remove('bg-blue-100', 'text-blue-700');
+                activeNav.classList.add('active', 'bg-blue-500', 'text-white');
+            }
+        }
+        
+        // جعل جميع العناصر قابلة للنقر
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('h1, h2, h3, h4, p, span, div, i').forEach(element => {
+                if (!element.classList.contains('clickable') && 
+                    !element.closest('.nav-btn') && 
+                    !element.closest('button') &&
+                    !element.closest('.tour-card') &&
+                    !element.closest('.feature-icon')) {
+                    element.classList.add('clickable');
+                    element.addEventListener('click', function() {
+                        showNotification('شكراً لزيارتك موقع شركة بركة الهدى للسياحة والسفر والحج والعمرة!');
+                    });
+                }
+            });
+        });
+        
+        // PWA: Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                .then((registration) => {
+                    console.log('Service Worker registered successfully:', registration);
+                })
+                .catch((error) => {
+                    console.log('Service Worker registration failed:', error);
+                });
+            });
+        }
+        
+        // PWA: Install Prompt
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'flex';
+        });
+        
+        installBtn.addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    } else {
+                        console.log('User dismissed the install prompt');
+                    }
+                    deferredPrompt = null;
+                    installBtn.style.display = 'none';
+                });
+            }
+        });
+        
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('App was installed successfully');
+            installBtn.style.display = 'none';
+        });
+
+        // نظام إرسال الرسائل
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('form-success').style.display = 'block';
+                    this.reset();
+                    setTimeout(() => {
+                        document.getElementById('form-success').style.display = 'none';
+                    }, 5000);
+                } else {
+                    showNotification('حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.');
+                }
+            })
+            .catch(error => {
+                showNotification('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.');
+            });
+        });
+
+        // نظام النشرة البريدية
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value;
+            
+            if (!email) {
+                showNotification('يرجى إدخال بريدك الإلكتروني');
+                return;
+            }
+            
+            // في الواقع، هنا سيتم إرسال البريد الإلكتروني إلى الخادم
+            // لكن لأغراض العرض، سنظهر رسالة نجاح فقط
+            document.getElementById('newsletter-success').style.display = 'block';
+            document.getElementById('newsletter-email').value = '';
+            
+            setTimeout(() => {
+                document.getElementById('newsletter-success').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
